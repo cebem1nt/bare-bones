@@ -3,11 +3,12 @@
  * Also counts types of files in a directory
  *
  * TODO Multithreading
+ * 
+ * ./a.out /home/cebem1nt/wsp  0.36s user 2.24s system 98% cpu 2.634 total
  */
 
 #define _GNU_SOURCE
 #include <stddef.h>
-#include <sys/sysmacros.h>
 #include <sys/stat.h>
 #include <linux/limits.h>
 #include <pwd.h>
@@ -71,15 +72,15 @@ void get_mode_pretty(struct statx* sx, char buf[MODE_STR_SIZE])
     buf[10] = '\0';
 
     // setuid/setgid/sticky bits
-    if (sx->stx_mode & S_ISUID) {
+    if (sx->stx_mode & S_ISUID)
         buf[3] = (buf[3] == 'x') ? 's' : 'S';
-    }
-    if (sx->stx_mode & S_ISGID) {
+
+    if (sx->stx_mode & S_ISGID)
         buf[6] = (buf[6] == 'x') ? 's' : 'S';
-    }
-    if (sx->stx_mode & S_ISVTX) {
+    
+    if (sx->stx_mode & S_ISVTX)
         buf[9] = (buf[9] == 'x') ? 't' : 'T';
-    }
+
 }
 
 const char* uid_to_name(uid_t uid)
@@ -204,6 +205,7 @@ int main(int argc, char** argv)
     path[PATH_MAX - 1] = '\0';
 
     traverse(path, &inf);
+    
     unsigned long n_total = inf.n_reg + inf.n_blk + inf.n_char + 
                             inf.n_dir + inf.n_nread + inf.n_pipe + 
                             inf.n_slink + inf.n_sock + inf.n_unknown;
