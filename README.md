@@ -31,6 +31,7 @@ All programs compile without libraries, just `gcc <program.c>`
 | time.c | bare rewrite of time, measures program execution time |
 | to.c | same as append, but rewrite of shell `>` operator |
 | toggle_rofi.c | I was bored, so I rewrote my shell script that adds toggle behaviour to rofi from bash to c, now it is freaking fast |
+| tree.c | bare rewrite of `tree` program |
 | ulimit.c | kind of `ulimit` but tells you little more things |
 | umask.c | shows how `umask` shell command works, but this one won't work properly, it should affect shell environment |
 | uname.c | sort of `uname` program recreation, but shows everything at once |

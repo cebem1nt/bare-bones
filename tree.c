@@ -22,7 +22,7 @@
         exit(EXIT_FAILURE);               \
     } while (0)
 
-void indent(unsigned int n, int* indents) 
+void indent(unsigned int n, char* indents) 
 {
     for (unsigned int i = 0; i < n; i++) {
         if (indents[i] == 0)
@@ -32,7 +32,18 @@ void indent(unsigned int n, int* indents)
     }
 }
 
-int tree(unsigned int depth, int* indents) 
+int sort(const struct dirent** a, const struct dirent** b) 
+{
+    if ((*a)->d_type != DT_DIR)
+        return -1;
+
+    if ((*b)->d_type != DT_DIR)
+        return 1;
+
+    return alphasort(a, b);
+}
+
+int tree(unsigned int depth, char* indents) 
 {
     struct dirent** entries;
     int             n;
@@ -40,7 +51,7 @@ int tree(unsigned int depth, int* indents)
     if (depth >= DEPTH_MAX)
         error_exit("Max depth reached.");
     
-    if ((n = scandir(".", &entries, NULL, alphasort)) == -1)
+    if ((n = scandir(".", &entries, NULL, sort)) == -1)
         return 1;
 
     for (int i = 0; i < n; i++) {
@@ -77,7 +88,7 @@ int tree(unsigned int depth, int* indents)
 
 int main(int argc, char** argv) 
 {
-    int indents[DEPTH_MAX];
+    char indents[DEPTH_MAX];
 
     if (argc == 1) {
         printf(".\n");
